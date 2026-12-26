@@ -19,9 +19,9 @@ jobs:
             for mode in round nr; do
               extra=""
               if [ "$mode" = nr ]; then extra="-DFIXMATH_NO_ROUNDING"; fi
-              $cc -O3 -std=gnu11 -I. $extra -Dfix16_sqrt=fix16_sqrt_orig -c libfixmath/fix16_sqrt.c -o orig_$cc_$mode.o
-              $cc -O3 -std=gnu11 -I. $extra -DFIXMATH_CAIRN_SQRT -Dfix16_sqrt=fix16_sqrt_cairn -c libfixmath/fix16_sqrt.c -o cairn_$cc_$mode.o
-              $cc -O3 -std=gnu11 -I. $extra ci_bench_sqrt.c orig_$cc_$mode.o cairn_$cc_$mode.o -o bench_${cc}_${mode}
+              $cc -O3 -std=gnu11 -I. $extra -Dfix16_sqrt=fix16_sqrt_orig -c libfixmath/fix16_sqrt.c -o orig_${cc}_${mode}.o
+              $cc -O3 -std=gnu11 -I. $extra -DFIXMATH_CAIRN_SQRT -Dfix16_sqrt=fix16_sqrt_cairn -c libfixmath/fix16_sqrt.c -o cairn_${cc}_${mode}.o
+              $cc -O3 -std=gnu11 -I. $extra ci_bench_sqrt.c orig_${cc}_${mode}.o cairn_${cc}_${mode}.o -o bench_${cc}_${mode}
               echo "===== $cc $mode ====="
               ./bench_${cc}_${mode}
             done
